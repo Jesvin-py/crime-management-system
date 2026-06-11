@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Dashboard</title>
+    <style>
+        /* Global reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('static/images/Image 1.jpg'); /* Path to your background image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Center content vertically */
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            color: white; /* Text color */
+        }
+
+        /* Header styling */
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 20px;
+            width: 100%;
+            background-image: url('static/images/Image.jpg'); /* Path to your header image */
+            background-size: cover;
+            background-position: top; /* Make sure the image is aligned at the top */
+            height: 450px; 
+            color: white; /* Text color over the header image */
+            padding: 100px 0; /* Adjust padding to make the header look good */
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7); /* Optional: Adds shadow to text for better readability */
+        }
+
+        /* Main Menu styling */
+        h2 {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        /* List styling for grid layout */
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columns */
+            gap: 20px; /* Space between items */
+            width: 100%;
+            max-width: 900px; /* Limit the width of the grid */
+            text-align: center;
+        }
+
+        /* List items styling */
+        li {
+            margin: 0;
+        }
+
+        /* Links styling */
+        a {
+            text-decoration: none;
+            font-size: 18px;
+            color: #4CAF50; /* Link color */
+            padding: 12px 20px;
+            background-color: rgba(255, 255, 255, 0.8); /* Background color for links */
+            border-radius: 5px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            display: inline-block; /* Align the links better */
+        }
+
+        /* Link hover effect */
+        a:hover {
+            background-color: #45a049;
+            color: white;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px;
+                padding: 60px 0;
+            }
+
+            ul {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns on smaller screens */
+                gap: 15px;
+                padding: 20px;
+            }
+
+            a {
+                font-size: 16px;
+                padding: 10px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Officer Dashboard</h1>
+    <h2>Main Menu</h2>
+    <ul>
+        <li><a href="/manage_stations">Station Management</a></li>
+        <li><a href="/manage_officers">Officer Management</a></li>
+        <li><a href="/manage_crimes">Crime Management</a></li>
+        <li><a href="/manage_crime_types">Crime Type Management</a></li>
+        <li><a href="/manage_localities">Locality Management</a></li>
+        <li><a href="/manage_criminals">Criminal Management</a></li>
+        <li><a href="/manage_participants">Participant Management</a></li>
+        <li><a href="/manage_crime_criminal">Crime-Criminal Association</a></li>
+        <li><a href="/reports_and_analytics">Reports and Analytics</a></li>
+        <li><a href="/">Logout</a></li>
+    </ul>
+</body>
+</html>

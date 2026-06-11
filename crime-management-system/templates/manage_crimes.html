@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Crimes</title>
+    <style>
+        /* Global reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('static/images/Image 5.jpg'); /* Path to your background image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Center content vertically and horizontally */
+            flex-direction: column;
+            min-height: 100vh; /* Ensure the page is at least as tall as the viewport */
+            margin: 0;
+            color: white; /* Text color */
+            padding: 20px;
+        }
+
+        /* Header styling */
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        /* Form container */
+        form {
+            background-color: rgba(255, 255, 255, 0.8); /* Light background with transparency */
+            padding: 20px;
+            margin: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center; /* Center align the content in the form */
+        }
+
+        /* Form headings */
+        h2 {
+            color: #020202;
+            margin-bottom: 15px;
+        }
+
+        /* Input fields styling */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Button styling */
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Button hover effect */
+        button:hover {
+            background-color: #45a049;
+        }
+
+        /* List styling for current crimes without the white background box */
+        ul {
+            list-style-type: none;
+            padding: 15px;
+            margin-top: 30px;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 30px;
+            color: white; /* Ensure the text is white to be visible on the background */
+        }
+
+        li {
+            background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background for items */
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        /* Back to Dashboard Button */
+        .back-btn {
+            margin-top: 30px;
+            padding: 12px 20px;
+            font-size: 16px;
+            color: white;
+            background-color: #333;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Back Button hover effect */
+        .back-btn:hover {
+            background-color: #555;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            body {
+                flex-direction: column;
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            form {
+                width: 90%;
+            }
+
+            .back-btn {
+                width: 100%;
+            }
+
+            ul {
+                width: 90%;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Manage Crimes</h1>
+
+    <!-- Add Crime Form -->
+    <form method="POST">
+        <h2>Add Crime</h2>
+        <input type="text" name="crime_id" placeholder="Crime ID" required>
+        <input type="date" name="date" placeholder="Date" required>
+        <input type="text" name="location" placeholder="Location" required>
+        <input type="text" name="description" placeholder="Description" required>
+        <input type="text" name="status" placeholder="Status" required>
+        <input type="text" name="crime_type_id" placeholder="Crime Type ID" required>
+        <input type="text" name="locality_id" placeholder="Locality ID" required>
+        <input type="text" name="officer_id" placeholder="Officer ID" required>
+        <button type="submit" name="add_crime">Add Crime</button>
+    </form>
+
+    <!-- Edit Crime Form -->
+    <form method="POST">
+        <h2>Edit Crime</h2>
+        <input type="text" name="crime_id" placeholder="Crime ID" required>
+        <input type="date" name="new_date" placeholder="New Date">
+        <input type="text" name="new_location" placeholder="New Location">
+        <input type="text" name="new_description" placeholder="New Description">
+        <input type="text" name="new_status" placeholder="New Status">
+        <input type="text" name="new_officer_id" placeholder="New Officer ID">
+        <button type="submit" name="edit_crime">Edit Crime</button>
+    </form>
+
+    <!-- Delete Crime Form -->
+    <form method="POST">
+        <h2>Delete Crime</h2>
+        <input type="text" name="crime_id" placeholder="Crime ID" required>
+        <button type="submit" name="delete_crime">Delete Crime</button>
+    </form>
+
+    <!-- Current Crimes List -->
+    <h2>Current Crimes</h2>
+    <ul>
+        {% for crime in crimes %}
+            <li>ID: {{ crime[0] }}, Date: {{ crime[1] }}, Location: {{ crime[2] }}, Description: {{ crime[3] }}, Status: {{ crime[4] }}, Officer ID: {{ crime[6] }}</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Back to Dashboard Button -->
+    <button class="back-btn" onclick="window.location.href='/officer_dashboard';">Back to Dashboard</button>
+</body>
+</html>

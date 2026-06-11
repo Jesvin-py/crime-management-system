@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports and Analytics</title>
+    <style>
+        /* Global styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Container for the page */
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        /* Title styling */
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* Form container styling */
+        .form-container {
+            margin-bottom: 30px;
+        }
+
+        /* Label and Select */
+        label {
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Styling the select dropdown and button */
+        select, button {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 100%;
+            max-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        /* Report container styling */
+        .report-container {
+            margin-top: 20px;
+        }
+
+        .report-container img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+        }
+
+        /* Back to home link */
+        .back-link {
+            margin-top: 30px;
+        }
+
+        .back-link a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .container {
+                width: 90%;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            select, button {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Crime Reports and Analytics</h1>
+        
+        <div class="form-container">
+            <form method="POST">
+                <label for="option">Select a report to generate:</label>
+                <select name="option" id="option" required>
+                    <option value="1">Crime Count by Type</option>
+                    <option value="2">Crime Count by Locality</option>
+                    <option value="3">Crime Trends Over Time</option>
+                </select>
+                <button type="submit">Generate Report</button>
+            </form>
+        </div>
+
+        {% if plot_url %}
+            <div class="report-container">
+                <h2>Generated Report</h2>
+                <img src="data:image/png;base64,{{ plot_url }}" alt="Generated Report">
+            </div>
+        {% endif %}
+
+        <div class="back-link">
+            <a href="/">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

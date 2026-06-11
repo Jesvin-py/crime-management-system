@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+
+    <!-- Internal CSS for styling -->
+    <style>
+        /* Basic reset for margins and padding */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('static/images/Image 5.jpg'); /* Background image URL */
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* Container for all content */
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);  /* Transparent black background */
+            border-radius: 10px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Form Styling */
+        form {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 50%;
+            border-radius: 5px;
+            border: none;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #ddd;
+        }
+
+        /* Links Styling */
+        a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 16px;
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>User Dashboard</h1>
+
+        <form method="POST">
+            <label for="locality">Enter Locality:</label>
+            <input type="text" name="locality" id="locality" required>
+            <button type="submit">View Crimes</button>
+        </form>
+
+        {% if locality %}
+            <h2>Crimes in "{{ locality }}":</h2>
+            
+            {% if crimes %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Crime ID</th>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Crime Type ID</th>
+                            <th>Locality ID</th>
+                            <th>Officer ID</th>
+                            <th>Arrest Time</th>
+                            <th>Arrest Location</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for crime in crimes %}
+                            <tr>
+                                <td>{{ crime[0] }}</td>  <!-- Crime_ID -->
+                                <td>{{ crime[1] }}</td>  <!-- Date -->
+                                <td>{{ crime[2] }}</td>  <!-- Location -->
+                                <td>{{ crime[3] }}</td>  <!-- Description -->
+                                <td>{{ crime[4] }}</td>  <!-- Status -->
+                                <td>{{ crime[5] }}</td>  <!-- CrimeType_ID -->
+                                <td>{{ crime[6] }}</td>  <!-- Locality_ID -->
+                                <td>{{ crime[7] }}</td>  <!-- Officer_ID -->
+                                <td>{{ crime[8] }}</td>  <!-- Arrest_Time -->
+                                <td>{{ crime[9] }}</td>  <!-- Arrest_Location -->
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No crimes found for this locality.</p>
+            {% endif %}
+        {% endif %}
+
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+</html>

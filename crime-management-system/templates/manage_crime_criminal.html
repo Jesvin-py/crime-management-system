@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Crime-Criminal Association</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Global reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('static/images/Image 5.jpg'); /* Background image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Align items at the top */
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* Header styling */
+        h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* Form styling */
+        form {
+            background-color: rgba(255, 255, 255, 0.8); /* Light background with transparency */
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 16px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        /* Flash messages */
+        ul {
+            list-style-type: none;
+            padding: 0;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        ul li {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            max-width: 800px;
+            margin-top: 20px;
+            border-collapse: collapse;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        td {
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Back to Dashboard Button */
+        .back-btn {
+            margin-top: 30px;
+            padding: 12px 20px;
+            font-size: 16px;
+            color: white;
+            background-color: #333;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #555;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            h1, h2 {
+                font-size: 24px;
+            }
+
+            form {
+                width: 90%;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            /* Style form elements for smaller screens */
+            select, input {
+                font-size: 14px;
+                padding: 8px;
+            }
+
+            button {
+                font-size: 14px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Manage Crime-Criminal Association</h1>
+
+<!-- Flash messages for feedback -->
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endwith %}
+
+<!-- Link Criminal to Crime Form -->
+<h2>Link Criminal to Crime</h2>
+<form method="POST">
+    <label for="criminal_id">Select Criminal:</label>
+    <select name="criminal_id" id="criminal_id" required>
+        <option value="">-- Select Criminal --</option>
+        {% for criminal in criminals %}
+            <option value="{{ criminal[0] }}">{{ criminal[1] }} {{ criminal[2] }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="crime_id">Select Crime:</label>
+    <select name="crime_id" id="crime_id" required>
+        <option value="">-- Select Crime --</option>
+        {% for crime in crimes %}
+            <option value="{{ crime[0] }}">{{ crime[3] }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" name="link_criminal">Link Criminal</button>
+</form>
+
+<!-- Unlink Criminal from Crime Form -->
+<h2>Unlink Criminal from Crime</h2>
+<form method="POST">
+    <label for="criminal_id_unlink">Select Criminal:</label>
+    <select name="criminal_id" id="criminal_id_unlink" required>
+        <option value="">-- Select Criminal --</option>
+        {% for criminal in criminals %}
+            <option value="{{ criminal[0] }}">{{ criminal[1] }} {{ criminal[2] }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="crime_id_unlink">Select Crime:</label>
+    <select name="crime_id" id="crime_id_unlink" required>
+        <option value="">-- Select Crime --</option>
+        {% for crime in crimes %}
+            <option value="{{ crime[0] }}">{{ crime[3] }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" name="unlink_criminal">Unlink Criminal</button>
+</form>
+
+<!-- View Associated Crimes -->
+<h2>View Associated Crimes</h2>
+<form method="POST">
+    <label for="criminal_id_view">Select Criminal:</label>
+    <select name="criminal_id" id="criminal_id_view" required>
+        <option value="">-- Select Criminal --</option>
+        {% for criminal in criminals %}
+            <option value="{{ criminal[0] }}">{{ criminal[1] }} {{ criminal[2] }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" name="view_associated_crimes">View Associated Crimes</button>
+</form>
+
+<!-- Display Associated Crimes -->
+{% if crimes %}
+    <h3>Associated Crimes for Criminal ID: {{ criminal_id }}</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Crime ID</th>
+                <th>Crime Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for crime in crimes %}
+                <tr>
+                    <td>{{ crime[0] }}</td>  <!-- Crime ID -->
+                    <td>{{ crime[1] }}</td>  <!-- Crime Description -->
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+
+<!-- Back to Dashboard Button -->
+<button class="back-btn" onclick="window.location.href='/officer_dashboard';">Back to Dashboard</button>
+
+</body>
+</html>
